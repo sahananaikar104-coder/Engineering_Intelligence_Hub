@@ -1,0 +1,302 @@
+[
+ [
+  "How does the code agent turn an approved plan into file changes?",
+  "agents/code_agent.py",
+  ""
+ ],
+ [
+  "How does the code agent decide which files need updating?",
+  "agents/code_agent.py",
+  ""
+ ],
+ [
+  "How does the understanding agent explain unfamiliar repository code?",
+  "agents/code_understanding_agent.py",
+  ""
+ ],
+ [
+  "How does it collect evidence before answering code questions?",
+  "agents/code_understanding_agent.py",
+  ""
+ ],
+ [
+  "How does the design agent turn requirements into a technical design?",
+  "agents/design_agent.py",
+  ""
+ ],
+ [
+  "What information does the design agent include in its output?",
+  "agents/design_agent.py",
+  ""
+ ],
+ [
+  "How does the diagram agent choose which diagram to generate?",
+  "agents/diagram_agent.py",
+  ""
+ ],
+ [
+  "How does it use repository information when building a diagram?",
+  "agents/diagram_agent.py",
+  ""
+ ],
+ [
+  "How does the documentation agent decide what documentation to create?",
+  "agents/documentation_agent.py",
+  ""
+ ],
+ [
+  "How does it keep generated documentation tied to source code?",
+  "agents/documentation_agent.py",
+  ""
+ ],
+ [
+  "How does the orchestrator classify a task before assigning agents?",
+  "agents/orchestrator.py",
+  ""
+ ],
+ [
+  "How does the orchestrator pass results between agents?",
+  "agents/orchestrator.py",
+  ""
+ ],
+ [
+  "How does the repository agent summarize a project's structure?",
+  "agents/repository_agent.py",
+  ""
+ ],
+ [
+  "How does it identify important files for later analysis?",
+  "agents/repository_agent.py",
+  ""
+ ],
+ [
+  "How does the requirement agent turn a user request into steps?",
+  "agents/requirement_agent.py",
+  ""
+ ],
+ [
+  "How does it handle unclear or incomplete requirements?",
+  "agents/requirement_agent.py",
+  ""
+ ],
+ [
+  "How does the review agent assess generated code?",
+  "agents/review_agent.py",
+  ""
+ ],
+ [
+  "Which issues can cause the review agent to flag a change?",
+  "agents/review_agent.py",
+  ""
+ ],
+ [
+  "How does the test agent choose tests for changed code?",
+  "agents/test_agent.py",
+  ""
+ ],
+ [
+  "How does it report test results to the workflow?",
+  "agents/test_agent.py",
+  ""
+ ],
+ [
+  "How does the validation agent check whether a change is safe?",
+  "agents/validation_agent.py",
+  ""
+ ],
+ [
+  "What happens when validation finds a problem?",
+  "agents/validation_agent.py",
+  ""
+ ],
+ [
+  "How does the parser extract classes and functions from Python files?",
+  "code_intelligence/ast_parser.py",
+  ""
+ ],
+ [
+  "How are function arguments represented in the parser output?",
+  "code_intelligence/ast_parser.py",
+  ""
+ ],
+ [
+  "How does the call graph connect functions across source files?",
+  "code_intelligence/call_graph_engine.py",
+  ""
+ ],
+ [
+  "How does the call graph handle calls inside conditional blocks?",
+  "code_intelligence/call_graph_engine.py",
+  ""
+ ],
+ [
+  "How does the framework detector recognize a project's technology stack?",
+  "code_intelligence/framework_detector.py",
+  ""
+ ],
+ [
+  "Which project files help the detector identify frameworks?",
+  "code_intelligence/framework_detector.py",
+  ""
+ ],
+ [
+  "How does the graph builder represent relationships between code entities?",
+  "code_intelligence/graph_builder.py",
+  ""
+ ],
+ [
+  "How does it turn repository relationships into a Mermaid diagram?",
+  "code_intelligence/graph_builder.py",
+  ""
+ ],
+ [
+  "How does the workflow generator gather evidence for an architecture diagram?",
+  "code_intelligence/workflow_generator.py",
+  ""
+ ],
+ [
+  "How does it build a sequence diagram from repository evidence?",
+  "code_intelligence/workflow_generator.py",
+  ""
+ ],
+ [
+  "How does the retriever expand a short question with repository context?",
+  "rag/retriever.py",
+  ""
+ ],
+ [
+  "How does the retriever find relevant code when a query names symbols?",
+  "rag/retriever.py",
+  ""
+ ],
+ [
+  "How does the chunker split source code without losing useful context?",
+  "rag/chunker.py",
+  ""
+ ],
+ [
+  "What metadata is kept with each code chunk?",
+  "rag/chunker.py",
+  ""
+ ],
+ [
+  "How does the citation builder connect an answer to source locations?",
+  "rag/citation_builder.py",
+  ""
+ ],
+ [
+  "How are duplicate or overlapping source references handled in citations?",
+  "rag/citation_builder.py",
+  ""
+ ],
+ [
+  "How does the file scanner decide which folders to skip?",
+  "repository/file_scanner.py",
+  ""
+ ],
+ [
+  "How does it detect a file's programming language?",
+  "repository/file_scanner.py",
+  ""
+ ],
+ [
+  "How does the workspace manager isolate changes for each engineering task?",
+  "repository/workspace_manager.py",
+  ""
+ ],
+ [
+  "How are workspace differences applied after approval?",
+  "repository/workspace_manager.py",
+  ""
+ ],
+ [
+  "How does the sandbox check whether a command is allowed?",
+  "sandbox/project_detector.py",
+  ""
+ ],
+ [
+  "How does it detect the project type before suggesting commands?",
+  "sandbox/project_detector.py",
+  ""
+ ],
+ [
+  "How does the sandbox runner capture command output and errors?",
+  "sandbox/sandbox_runner.py",
+  ""
+ ],
+ [
+  "How does the runner stop a command that exceeds its time limit?",
+  "sandbox/sandbox_runner.py",
+  ""
+ ],
+ [
+  "How does the secret redactor hide sensitive values in logs?",
+  "sandbox/secret_redactor.py",
+  ""
+ ],
+ [
+  "Which patterns does the redactor check before returning log text?",
+  "sandbox/secret_redactor.py",
+  ""
+ ],
+ [
+  "How does the API assemble its available route groups?",
+  "api/v1/api.py",
+  ""
+ ],
+ [
+  "How does the application expose its health-check endpoint?",
+  "main.py",
+  ""
+ ],
+ [
+  "How does the API validate a repository connection request?",
+  "schemas/repository.py",
+  ""
+ ],
+ [
+  "What fields must a user provide to connect a repository?",
+  "schemas/repository.py",
+  ""
+ ],
+ [
+  "How does the chat API validate an incoming question?",
+  "schemas/chat.py",
+  ""
+ ],
+ [
+  "What does the chat API return after processing a question?",
+  "schemas/chat.py",
+  ""
+ ],
+ [
+  "How does the frontend choose the API server address?",
+  "frontend/src/services/api.ts",
+  ""
+ ],
+ [
+  "How does the frontend handle an unsuccessful API response?",
+  "frontend/src/services/api.ts",
+  ""
+ ],
+ [
+  "How does the terminal API receive a command and its timeout?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How does the terminal API return command output to the client?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How does the repository API receive a GitHub repository URL?",
+  "api/v1/repositories.py",
+  ""
+ ],
+ [
+  "How does the repository API return a requested file's contents?",
+  "api/v1/repositories.py",
+  ""
+ ]
+]

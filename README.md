@@ -1,134 +1,42 @@
-# Engineering Intelligence Hub (EIH)
+# Evaluation of the retriever
 
-> **An Autonomous Agentic Software Engineering Platform for Repository Understanding, Code Generation, Testing & Documentation.**
+This folder holds the script and question sets used in the paper
+"Engineering Intelligence Hub: Design and Preliminary Evaluation of a Repository-Aware Software Engineering Assistant".
+Nothing in the platform code was changed for the evaluation.
 
-Engineering Intelligence Hub is an AI-powered developer platform that connects to GitHub repositories, indexes codebases using AST code intelligence and vector embeddings (RAG), answers architectural and implementation questions with verified line-level citations, and autonomously executes complex software engineering requirements using collaborative multi-agent state machines with self-correction and Human-in-the-Loop gating.
+## Files
 
----
+| File | What it is |
+|---|---|
+| `EIH_evaluate.py` | Measures ingestion time, file-level retrieval (Hit@1, Hit@3, Hit@5, MRR@5) against a BM25 baseline, and citation line-range integrity. BM25 exists only in this script. |
+| `new_questions.json` | Set B: 65 questions about EIH. Each item is `[question, answer_file, ""]`. Paths are relative to `backend/app/` (or start with `frontend/`). |
+| `new_questions_C.json` | Set C: 60 short questions about 31 EIH files (at most two per file), same format. |
 
-## 🌟 Key Features
+Sets A (30 EIH questions) and R (20 Requests questions) are listed inside `EIH_evaluate.py` and in the paper's appendix.
+Sets B and C were written by one author and reviewed by the four other authors.
 
-- **GitHub Repository Ingestion**: Safe cloning, recursive directory tree discovery, language breakdown, and credential/secret exclusion.
-- **AST & Manifest Code Intelligence**: Deep extraction of Python AST functions, classes, decorators, signatures, docstrings, API routes, and manifest dependencies (`requirements.txt`, `package.json`, `Cargo.toml`, `go.mod`).
-- **Grounded RAG with Verified Citations**: Code-aware semantic search with exact line citations (`file_path:start_line-end_line`) and interactive snippet previews.
-- **12 Autonomous Specialized Agents**:
-  1. *Orchestrator Agent* (Complexity routing & lifecycle)
-  2. *Requirement Agent* (Task decomposition)
-  3. *Repository Analysis Agent* (Tech stack discovery)
-  4. *Code Understanding Agent* (Call graph tracing)
-  5. *Design Agent* (Architecture & SDD)
-  6. *Code Generation Agent* (Staged file modifications & diffs)
-  7. *Test Generation Agent* (Automated pytest suites)
-  8. *Documentation Agent* (Technical docs & README updates)
-  9. *Diagram Agent* (Mermaid architecture & sequence diagrams)
-  10. *Validation Agent* (AST syntax & sandbox test execution)
-  11. *Review Agent* (Security audit & code quality scoring)
-- **Self-Correction Loop**: Automatically captures validation/test errors and loops back to code generation up to 3 retries.
-- **Human-in-the-Loop Gate**: All modifications are isolated in a staging workspace. View side-by-side/unified diffs and **Approve**, **Reject**, or **Request Revision** before any changes touch the codebase.
-- **Research Benchmark Suite**: Empirical evaluation comparing Single-Agent vs Multi-Agent execution latency, pass rates, and security scores.
+## How to run
 
----
+Use a **separate fresh clone** of the repository (commit `313a6e6`) and of Requests v2.32.3.
 
-## 🛠️ Technology Stack
-
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Mermaid.js, React Markdown, Axios |
-| **Backend** | Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy, Uvicorn, Python AST, GitPython |
-| **Database & Vectors** | SQLite (Default, zero-setup) / PostgreSQL with pgvector, ChromaDB / Dense embeddings |
-| **LLM Layer** | Abstract `LLMProvider` supporting OpenAI, Groq, Ollama, Anthropic, and High-Fidelity Local Mock |
-
----
-
-## 🚀 Quickstart Guide
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+ and npm
-- Git
-
-### 1. Clone & Configure Environment
-```bash
-git clone <your-repo-url>
-cd github_analyzer
-
-# Copy environment settings
-cp .env.example .env
+```
+python EIH_evaluate.py <backend_dir> <eih_repo> <requests_repo> [flask_repo]
 ```
 
-### 2. Run Backend
-```bash
-cd backend
-python -m venv .venv
-# On Windows:
-.venv\Scripts\activate
-# On Linux/macOS:
-source .venv/bin/activate
+Example (Windows):
 
-pip install -r requirements.txt
-python run.py
 ```
-*The FastAPI backend will start at `http://localhost:8000` (API Docs at `http://localhost:8000/docs`).*
-
-### 3. Run Frontend
-```bash
-cd ../frontend
-npm install
-npm run dev
-```
-*The React UI dashboard will start at `http://localhost:5173`.*
-
----
-
-## 🐳 Docker Deployment
-
-To launch the full system with PostgreSQL, pgvector, FastAPI, and Frontend with Docker Compose:
-
-```bash
-docker-compose up --build
+set EIH_NEW_QUESTIONS=new_questions.json,new_questions_C.json
+python EIH_evaluate.py Engineering_Intelligence_Hub\backend Engineering_Intelligence_Hub requests > result_hash.json
+set EMBEDDING_PROVIDER=sentence-transformers
+python EIH_evaluate.py Engineering_Intelligence_Hub\backend Engineering_Intelligence_Hub requests > result_neural.json
 ```
 
----
+* Without `EMBEDDING_PROVIDER`, the offline hashed embeddings are used. With `sentence-transformers`, the model `all-MiniLM-L6-v2` is used; the script stops with a message if the model cannot be loaded, so it never falls back to hashing silently.
+* `EIH_NEW_QUESTIONS` takes one or more question files separated by commas; the results appear as `retrieval_new`, `retrieval_new2`, and so on.
+* In the neural run, the key `hash_vector` in the output holds the neural vectors alone (no re-ranking rules), and `retriever` holds the neural vectors plus the rules.
 
-## 🧪 Running Automated Tests
+## Important: clean before every run
 
-Run the complete backend test suite:
-```bash
-cd backend
-.venv\Scripts\python.exe -m pytest tests -v
-```
-
-To build and verify the frontend bundle:
-```bash
-cd frontend
-npm run build
-```
-
----
-
-## 📚 Documentation Index
-
-- [Architecture Specification](docs/ARCHITECTURE.md)
-- [REST API Reference](docs/API_REFERENCE.md)
-- [RAG & Code Intelligence Pipeline](docs/RAG_PIPELINE.md)
-- [Autonomous Agents & State Machine](docs/AGENTS.md)
-- [Research Evaluation & Benchmarks](docs/RESEARCH_EVALUATION.md)
-
----
-
-## 📄 Academic Major Project Report
-
-The complete, submission-ready academic major project report (103 pages) for the **Department of Artificial Intelligence and Machine Learning, Basaveshwar Engineering College, Bagalkote** (Course: `22UAI706P`, Academic Year 2026-27) is available directly in this repository:
-- **PDF Report**: [Final_Project_Report.pdf](Final_Project_Report.pdf) (Submission-Ready)
-- **Word Source Document**: [Final_Project_Report.docx](Final_Project_Report.docx) (Editable Source)
-
-### Project Team (AIML Dept, BEC Bagalkote)
-- **Sahana R Naikar** (`2BA23AI038`) – Multi-Agent Systems Architect
-- **Chinmayi S Mullur** (`2BA23AI014`) – Backend Core & AST Parsing Lead
-- **Ranjita M Julpi** (`2BA23AI037`) – Vector RAG & Retrieval Lead
-- **Sneha S Patil** (`2BA23AI053`) – Frontend UI & Quality Lead
-
-*Project Guide: Dr. Vishwanath Kagawade, Assistant Professor, Dept of AIML*  
-*Project Co-ordinator: Prof. J. D. Kallaganiger, Dept of AIML*  
-*Head of Department: Dr. B. M. Reshmi, Dept of AIML*
-
+A run writes generated folders (`chroma_db`, `data`, `workspaces`, `cloned_repos`) inside `backend/`, which is inside the scanned repository. The next run would index them and change the results.
+Run `git clean -fdxq` inside each repository before every run. This deletes all untracked and ignored files, so do it only in a throw-away clone.

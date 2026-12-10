@@ -1,0 +1,327 @@
+[
+ [
+  "How is previous conversation context selected and included when answering a repository question?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How is a new conversation initialized when a user asks a question without providing a conversation ID?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How are generated answers, citations and response latency stored and returned to the user?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How are conversation records and their associated messages retrieved together?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How is the conversation timestamp updated after a new user-assistant interaction?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How are documentation items initialized for a repository when documentation records do not already exist?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How is the documentation coverage score calculated using the available repository documentation?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How does the system identify modules and core files that lack documentation or docstrings?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How are undocumented API routes identified during documentation gap analysis?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How are missing environment variable descriptions and incomplete README sections detected?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How are previously resolved documentation gaps preserved during a new gap-scanning operation?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How does the documentation generator retrieve repository context and handle an unpopulated vector index?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How are source references and citations incorporated into generated technical documentation?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How are Mermaid diagrams generated for architecture, module and project overview documentation?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How is generated documentation validated against the actual repository implementation?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How does the documentation service attempt to correct unsupported claims detected during content validation?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How are documentation versions created and associated with their corresponding documentation records?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How does the system resolve a documentation gap by generating or updating the corresponding documentation item?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How are AI-assisted documentation actions processed using selected text and user instructions?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How does the system identify and synchronize documentation affected by changes to repository files?",
+  "services/documentation_service.py",
+  ""
+ ],
+ [
+  "How is a new engineering task initialized with its title, workflow preference, initial status and suggested branch name?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How is an engineering task executed in the background using a separate asynchronous database session?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How are the active agent, task status, complexity and retry count updated during workflow execution?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How are agent execution logs persisted in the database through the workflow progress callback?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How are task plan steps assigned pending, running and completed statuses based on agent execution?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How are previous code changes and task diagrams cleared before saving the results of a revised workflow?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How are individual validation results and their iteration details stored after workflow execution?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How are code quality, security and maintainability review results persisted for an engineering task?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How does the background task handler record workflow failures and update the task status?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How are live task updates and newly generated agent logs transmitted using Server-Sent Events?",
+  "api/v1/tasks.py",
+  ""
+ ],
+ [
+  "How does the approval endpoint verify the existence of a task, repository and staging workspace before applying changes?",
+  "api/v1/changes.py",
+  ""
+ ],
+ [
+  "How are staged workspace changes applied to the original repository after user approval?",
+  "api/v1/changes.py",
+  ""
+ ],
+ [
+  "How is documentation change-impact analysis triggered after approved code changes are applied?",
+  "api/v1/changes.py",
+  ""
+ ],
+ [
+  "How does the rejection process clean up the task workspace and update the task status?",
+  "api/v1/changes.py",
+  ""
+ ],
+ [
+  "How are user revision comments appended to an existing requirement before restarting the engineering workflow?",
+  "api/v1/changes.py",
+  ""
+ ],
+ [
+  "How is the GitHub authentication token retrieved from server-side configuration, and how are missing credentials handled?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How are invalid Git branch names detected using naming-rule validation?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How are Git subprocess commands executed without invoking a shell, and how are their outputs processed?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How are embedded credentials removed from repository remote URLs before returning GitHub status information?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How does the publishing endpoint prevent direct pushes to protected branches?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How are remote branch names extracted and normalized before being returned to the frontend?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How is a pull request constructed using the GitHub REST API with authentication headers and branch information?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How are pull request creation failures handled when the preceding GitHub push has already succeeded?",
+  "api/v1/github_publish.py",
+  ""
+ ],
+ [
+  "How does the terminal API resolve and verify the task-specific workspace before allowing command execution?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How is the requested command timeout restricted by the configured maximum sandbox timeout?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How are command execution results stored in terminal session records after a successful execution?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How are standard output and error output truncated before being persisted in terminal history?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How does the streaming terminal endpoint transmit command execution output and completion events to the frontend?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How does the terminal information endpoint obtain project manifests, allowed commands and suggested commands?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How are previously executed terminal commands retrieved and presented in chronological order?",
+  "api/v1/terminal.py",
+  ""
+ ],
+ [
+  "How are the individual API route modules registered under a single versioned API router?",
+  "api/v1/api.py",
+  ""
+ ],
+ [
+  "How does the repository connection endpoint receive and process repository details submitted in the request body?",
+  "api/v1/repositories.py",
+  ""
+ ],
+ [
+  "How does the repository connection endpoint parse the submitted GitHub URL and check whether the repository is already registered?",
+  "api/v1/repositories.py",
+  ""
+ ],
+ [
+  "How is a repository file path accepted as a query parameter when retrieving file content?",
+  "api/v1/repositories.py",
+  ""
+ ],
+ [
+  "How does the chat endpoint receive a repository question and optional conversation identifier through a request schema?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How does the chat endpoint return a structured response containing the conversation identifier, answer, citations, latency and token estimate?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How does the API handle a request for a conversation that does not exist?",
+  "api/v1/chat.py",
+  ""
+ ],
+ [
+  "How are query parameters used to select code-based or workflow-based diagram generation?",
+  "api/v1/intelligence.py",
+  ""
+ ],
+ [
+  "How does the call-graph endpoint validate the requested traversal mode and depth through query parameter constraints?",
+  "api/v1/intelligence.py",
+  ""
+ ],
+ [
+  "How is the search query validated to require a minimum length before documentation search is performed?",
+  "api/v1/documentation.py",
+  ""
+ ],
+ [
+  "How does the documentation API receive generation instructions through a typed request model?",
+  "api/v1/documentation.py",
+  ""
+ ],
+ [
+  "How are database sessions supplied to API endpoint functions through dependency injection?",
+  "api/v1/repositories.py",
+  ""
+ ],
+ [
+  "How does the frontend API client select its base URL using the configured environment variable or the default API path?",
+  "frontend/src/services/api.ts",
+  ""
+ ],
+ [
+  "How are the default JSON content-type header and request timeout configured when the frontend creates its Axios API client?",
+  "frontend/src/services/api.ts",
+  ""
+ ],
+ [
+  "How does the Axios response interceptor extract an API error detail and convert the failed response into a rejected error?",
+  "frontend/src/services/api.ts",
+  ""
+ ]
+]
